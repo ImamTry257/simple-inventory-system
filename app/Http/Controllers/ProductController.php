@@ -13,6 +13,7 @@ class ProductController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorize('products.view');
         $categories = Category::orderBy('name')->get();
         $products = Product::with('category')
             ->when($request->search, function ($query, $search) {
@@ -39,12 +40,14 @@ class ProductController extends Controller
 
     public function create()
     {
+        $this->authorize('products.create');
         $categories = Category::all();
         return view('products.create', compact('categories'));
     }
 
     public function store(Request $request)
     {
+        $this->authorize('products.create');
         $validated = $request->validate([
             'category_id' => 'required|exists:categories,id',
             'sku' => 'required|unique:products,sku',
@@ -60,17 +63,20 @@ class ProductController extends Controller
 
     public function show(Product $product)
     {
+        $this->authorize('products.view');
         return view('products.show', compact('product'));
     }
 
     public function edit(Product $product)
     {
+        $this->authorize('products.update');
         $categories = Category::all();
         return view('products.edit', compact('product', 'categories'));
     }
 
     public function update(Request $request, Product $product)
     {
+        $this->authorize('products.update');
         $validated = $request->validate([
             'category_id' => 'required|exists:categories,id',
             'sku' => 'required|unique:products,sku,' . $product->id,
@@ -86,12 +92,14 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
+        $this->authorize('products.delete');
         $product->delete();
         return redirect()->route('products.index')->with('success', 'Produk berhasil dihapus.');
     }
 
     public function export(Request $request)
     {
+        $this->authorize('products.export');
         $products = Product::with('category')
             ->when($request->search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {

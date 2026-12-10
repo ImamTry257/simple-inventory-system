@@ -10,6 +10,7 @@ class StockController extends Controller
 {
     public function index(Request $request)
     {
+        $this->authorize('stocks.view');
         $logs = StockLog::with('product')
             ->when($request->search, function ($query, $search) {
                 $query->whereHas('product', function ($q) use ($search) {
@@ -35,6 +36,7 @@ class StockController extends Controller
 
     public function export(Request $request)
     {
+        $this->authorize('stocks.export');
         $logs = StockLog::with('product')
             ->when($request->search, function ($query, $search) {
                 $query->whereHas('product', function ($q) use ($search) {
@@ -80,12 +82,14 @@ class StockController extends Controller
 
     public function create()
     {
+        $this->authorize('stocks.create');
         $products = Product::orderBy('name')->get();
         return view('stocks.transaction', compact('products'));
     }
 
     public function store(Request $request)
     {
+        $this->authorize('stocks.create');
         $validated = $request->validate([
             'product_id' => 'required|exists:products,id',
             'type' => 'required|in:IN,OUT',
@@ -112,11 +116,13 @@ class StockController extends Controller
 
     public function createIn(Product $product)
     {
+        $this->authorize('stocks.create');
         return view('stocks.create', ['product' => $product, 'type' => 'IN']);
     }
 
     public function storeIn(Request $request, Product $product)
     {
+        $this->authorize('stocks.create');
         $validated = $request->validate([
             'quantity' => 'required|integer|min:1',
             'note' => 'nullable|string',
@@ -135,11 +141,13 @@ class StockController extends Controller
 
     public function createOut(Product $product)
     {
+        $this->authorize('stocks.create');
         return view('stocks.create', ['product' => $product, 'type' => 'OUT']);
     }
 
     public function storeOut(Request $request, Product $product)
     {
+        $this->authorize('stocks.create');
         $validated = $request->validate([
             'quantity' => 'required|integer|min:1|max:' . $product->stock,
             'note' => 'nullable|string',

@@ -10,6 +10,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        \Illuminate\Support\Facades\Gate::authorize('dashboard.view');
         $data = [
             'totalProducts' => Product::count(),
             'lowStock' => Product::where('stock', '<', 5)->count(),
