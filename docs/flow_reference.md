@@ -1,33 +1,59 @@
-# FLOW APLIKASI: SIMPLE INVENTORY SYSTEM
+# Blueprint Flow Simple Inventory System
 
-Dokumen ini memetakan alur bisnis aplikasi inventaris yang dibuat berdasarkan kebutuhan operasional dasar, dengan merujuk pada praktik terbaik dari blueprint sistem yang ada.
+## 1) Tujuan
+Menyediakan alur pengelolaan inventaris yang konsisten, terstruktur, dan efisien untuk kebutuhan tes pemrograman, meliputi pengelolaan produk, kategori, dan pencatatan transaksi stok barang masuk/keluar.
 
-## 1. Flow Otentikasi & Dashboard
-- **Otentikasi:** Pengguna diwajibkan login melalui `Auth Controller`. Jika belum login, sistem akan menolak akses ke semua *route* utama dan mengalihkan ke halaman login.
-- **Dashboard Monitoring:** Setelah login, pengguna diarahkan ke Dashboard. Ini adalah pusat informasi yang menampilkan ringkasan data inventaris terkini (statistik *real-time*).
+## 2) Ruang Lingkup
+- CRUD Master Data (Produk, Kategori).
+- Flow Transaksi Stok (Inbound/Outbound) dengan validasi.
+- Dashboard Monitoring (statistik ringkas).
+- Pelaporan data (ekspor CSV).
 
-## 2. Flow Data Master (Products & Categories)
-- **Kategori:** Harus diatur terlebih dahulu sebagai dasar pengelompokan produk.
-- **Produk:** Mengelola data master barang. Setiap produk wajib memiliki kategori. SKU digunakan sebagai identitas unik barang untuk mempermudah pelacakan.
+## 3) Entitas Utama
+- **Category**: klasifikasi produk.
+- **Product**: data barang (SKU, nama, harga, stok, deskripsi).
+- **Stock Log**: catatan riwayat transaksi pergerakan stok.
 
-## 3. Flow Transaksi Stok (Inbound & Outbound)
-Alur ini mengelola pergerakan fisik barang di gudang:
-- **Stock In (Masuk):**
-    1. Pengguna memilih produk dari daftar produk.
-    2. Input kuantitas barang yang masuk dan catatan (opsional).
-    3. Sistem secara otomatis menambah (*increment*) stok produk di tabel `products`.
-    4. Sistem mencatat transaksi di tabel `stock_logs` dengan tipe `IN`.
-- **Stock Out (Keluar):**
-    1. Pengguna memilih produk dari daftar produk.
-    2. Input kuantitas barang yang keluar dan catatan (opsional).
-    3. Sistem melakukan validasi (stok tidak boleh minus).
-    4. Sistem secara otomatis mengurangi (*decrement*) stok produk di tabel `products`.
-    5. Sistem mencatat transaksi di tabel `stock_logs` dengan tipe `OUT`.
+## 4) Aktor
+- **Admin**: Pengelola utama sistem (login, kelola produk/kategori, melakukan transaksi stok, melihat laporan).
 
-## 4. Flow Pelaporan (Report)
-- **Fungsi:** Mengambil *snapshot* data produk saat ini dalam bentuk CSV.
-- **Kegunaan:** Memudahkan Spv IT atau bagian terkait untuk mengolah data inventaris lebih lanjut di aplikasi pengolah angka (seperti Excel/Google Sheets).
+## 5) Prinsip Alur
+1. **Validasi Data**: Memastikan SKU produk unik, stok tidak minus saat transaksi keluar.
+2. **Integritas Referensi**: Produk wajib memiliki kategori.
+3. **Audit Trail**: Setiap perubahan stok wajib tercatat di `stock_logs`.
+4. **Respon Cepat**: Fitur CRUD dan Transaksi dibuat sesederhana mungkin untuk efisiensi operasional.
 
-## 5. Flow Audit Trail (Stock Logs)
-- Semua transaksi yang melalui menu "Stock In" dan "Stock Out" tersimpan secara permanen di tabel `stock_logs`.
-- Ini menjamin transparansi jika terjadi selisih stok antara data sistem dengan fisik barang di gudang.
+## 6) Alur Operasional
+
+### A. Flow CRUD Master Data
+1. **Category**:
+    - Admin membuat kategori (nama unik).
+    - Digunakan sebagai relasi wajib pada saat buat produk.
+2. **Product**:
+    - Admin membuat produk (nama, SKU unik, harga, stok awal, kategori).
+    - SKU digunakan sebagai identitas utama untuk pelacakan.
+
+### B. Flow Transaksi Stok (Stock Flow)
+1. **Stock In (Barang Masuk):**
+    - Admin memilih produk -> klik tombol "In".
+    - Admin memasukkan jumlah dan catatan.
+    - Sistem menambah `stock` di tabel `products` dan mencatat di `stock_logs` (tipe IN).
+2. **Stock Out (Barang Keluar):**
+    - Admin memilih produk -> klik tombol "Out".
+    - Admin memasukkan jumlah dan catatan.
+    - Sistem memvalidasi stok (stok tidak boleh kurang dari jumlah yang diminta).
+    - Sistem mengurangi `stock` di tabel `products` dan mencatat di `stock_logs` (tipe OUT).
+
+### C. Flow Dashboard Monitoring
+1. Sistem menghitung statistik: Total Produk, Stok Menipis (<5), Total Stok Masuk (Bulan berjalan), Total Stok Keluar (Bulan berjalan).
+2. Data ditampilkan di dashboard untuk memberikan gambaran cepat kondisi inventaris.
+
+### D. Flow Pelaporan (Report)
+1. Admin dapat mengunduh data seluruh produk (atau hasil filter pada riwayat stok) dalam format CSV untuk kebutuhan audit.
+
+## 7) Kontrak API/Route Ringkas
+- **Dashboard**: `GET /dashboard`
+- **Products**: `GET/POST/PUT/DELETE /products`
+- **Categories**: `GET/POST/PUT/DELETE /categories`
+- **Stocks**: `GET /stocks`, `POST /stocks` (transaction), `GET /stocks/{product}/in/create`
+- **Export**: `GET /products/export`, `GET /stocks/export`
