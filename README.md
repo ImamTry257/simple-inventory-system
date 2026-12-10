@@ -1,11 +1,19 @@
 # Simple Inventory System
 
-Aplikasi inventaris sederhana untuk kebutuhan tes pemrograman.
+Aplikasi inventaris sederhana yang dibangun untuk memenuhi kebutuhan tes pemrograman dengan fitur manajemen produk, kategori, dan pelacakan transaksi stok.
 
 ## Stack Teknologi
 - **Framework:** Laravel 13
 - **UI/UX:** Laravel Breeze (Blade + Tailwind CSS)
 - **Database:** MySQL / MariaDB
+
+## Dokumentasi Proyek
+Untuk penjelasan mendalam mengenai sistem, silakan merujuk pada dokumentasi berikut:
+- [Resume Aplikasi](docs/aplikasi_resume.md) — Gambaran umum dan masa depan sistem.
+- [Detail Menu](docs/detail_menu.md) — Penjelasan teknis dan logika bisnis per menu.
+- [Flow Transaksi](docs/flow_reference.md) — Panduan alur bisnis operasional.
+- [Langkah Kerja](docs/langkah_kerja.md) — Catatan pengerjaan proyek.
+- [Catatan Tes](docs/note.md) — Instruksi awal tugas tes.
 
 ## Langkah-langkah Instalasi
 
@@ -40,12 +48,17 @@ DB_USERNAME=username_anda
 DB_PASSWORD=password_anda
 ```
 
-### 4. Menjalankan Migrasi
-Jalankan migrasi untuk membuat tabel yang diperlukan:
+### 4. Menjalankan Migrasi & Seeding
+Jalankan migrasi dan isi database dengan data contoh:
 ```bash
 php artisan key:generate
-php artisan migrate
+php artisan migrate --seed
 ```
+
+### Akun Dummy untuk Testing
+Setelah melakukan *seeding*, Anda dapat login dengan kredensial berikut:
+- **Email:** `admin@inventory.test`
+- **Password:** `password`
 
 ### 5. Menjalankan Aplikasi
 Buka dua terminal:
