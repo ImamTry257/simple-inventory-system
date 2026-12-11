@@ -22,13 +22,8 @@
         </div>
 
         <div>
-            <div class="mb-1.5 flex items-center justify-between">
+            <div class="mb-1.5">
                 <x-input-label for="password" value="Kata Sandi" class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-600" />
-                @if (Route::has('password.request'))
-                    <a class="text-sm font-medium text-[#004592] hover:text-[#2f6fed] rounded-md focus:outline-none focus:ring-2 focus:ring-[#004592]/30 focus:ring-offset-2" href="{{ route('password.request') }}">
-                        Lupa kata sandi?
-                    </a>
-                @endif
             </div>
             <div class="relative" x-data="{ show: false }">
                 <span class="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-slate-400">lock</span>
