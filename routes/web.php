@@ -5,6 +5,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StockController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -44,6 +46,9 @@ Route::middleware('auth')->group(function () {
     Route::middleware('can:stocks.create')->post('stocks/{product}/in', [StockController::class, 'storeIn'])->name('stocks.in.store');
     Route::middleware('can:stocks.create')->get('stocks/{product}/out/create', [StockController::class, 'createOut'])->name('stocks.out.create');
     Route::middleware('can:stocks.create')->post('stocks/{product}/out', [StockController::class, 'storeOut'])->name('stocks.out.store');
+
+    Route::middleware('can:roles.manage')->resource('roles', RoleController::class)->except(['show']);
+    Route::middleware('can:users.manage')->resource('users', UserController::class)->except(['show']);
 });
 
 require __DIR__.'/auth.php';

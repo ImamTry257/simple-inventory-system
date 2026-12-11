@@ -6,14 +6,18 @@
                 <p class="mt-1 text-sm text-slate-500">Pantau catatan pergerakan stok masuk dan keluar.</p>
             </div>
             <div class="flex items-center gap-3">
-                <a href="{{ route('stocks.export', request()->query()) }}" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#004592]/30 focus:ring-offset-2">
-                    <span class="material-symbols-outlined text-[18px]">download</span>
-                    Export CSV
-                </a>
-                <a href="{{ route('stocks.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-[#004592] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#2f6fed] focus:outline-none focus:ring-2 focus:ring-[#004592]/40 focus:ring-offset-2">
-                    <span class="material-symbols-outlined text-[18px]">add</span>
-                    Transaksi Stok
-                </a>
+                @can('stocks.export')
+                    <a href="{{ route('stocks.export', request()->query()) }}" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#004592]/30 focus:ring-offset-2">
+                        <span class="material-symbols-outlined text-[18px]">download</span>
+                        Export CSV
+                    </a>
+                @endcan
+                @can('stocks.create')
+                    <a href="{{ route('stocks.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-[#004592] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#2f6fed] focus:outline-none focus:ring-2 focus:ring-[#004592]/40 focus:ring-offset-2">
+                        <span class="material-symbols-outlined text-[18px]">add</span>
+                        Transaksi Stok
+                    </a>
+                @endcan
             </div>
         </div>
 
@@ -121,10 +125,12 @@
                                     </div>
                                     <p class="mt-4 text-sm font-semibold text-slate-900">Belum ada riwayat stok</p>
                                     <p class="mt-1 text-sm text-slate-500">Catatan transaksi stok masuk dan keluar akan muncul di sini.</p>
-                                    <a href="{{ route('stocks.create') }}" class="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#004592] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2f6fed]">
-                                        <span class="material-symbols-outlined text-[18px]">add</span>
-                                        Buat Transaksi Pertama
-                                    </a>
+                                    @can('stocks.create')
+                                        <a href="{{ route('stocks.create') }}" class="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#004592] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2f6fed]">
+                                            <span class="material-symbols-outlined text-[18px]">add</span>
+                                            Buat Transaksi Pertama
+                                        </a>
+                                    @endcan
                                 </td>
                             </tr>
                         @endforelse

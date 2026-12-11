@@ -5,10 +5,12 @@
                 <h1 class="text-2xl font-bold tracking-tight text-slate-900">Kategori</h1>
                 <p class="mt-1 text-sm text-slate-500">Kelola kategori untuk mengelompokkan produk.</p>
             </div>
-            <a href="{{ route('categories.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-[#004592] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#2f6fed] focus:outline-none focus:ring-2 focus:ring-[#004592]/40 focus:ring-offset-2">
-                <span class="material-symbols-outlined text-[18px]">add</span>
-                Tambah Kategori
-            </a>
+            @can('categories.create')
+                <a href="{{ route('categories.create') }}" class="inline-flex items-center gap-2 rounded-lg bg-[#004592] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#2f6fed] focus:outline-none focus:ring-2 focus:ring-[#004592]/40 focus:ring-offset-2">
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                    Tambah Kategori
+                </a>
+            @endcan
         </div>
 
         @if (session('success'))
@@ -72,16 +74,20 @@
                                 </td>
                                 <td class="px-6 py-4">
                                     <div class="flex items-center justify-end gap-1">
-                                        <a href="{{ route('categories.edit', $category) }}" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-amber-600 transition hover:bg-amber-50" title="Edit">
-                                            <span class="material-symbols-outlined text-[20px]">edit</span>
-                                        </a>
-                                        <form action="{{ route('categories.destroy', $category) }}" method="POST" class="inline-flex" onsubmit="return confirm('Hapus kategori ini? Produk terkait juga dapat terpengaruh.')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-rose-600 transition hover:bg-rose-50" title="Hapus">
-                                                <span class="material-symbols-outlined text-[20px]">delete</span>
-                                            </button>
-                                        </form>
+                                        @can('categories.update')
+                                            <a href="{{ route('categories.edit', $category) }}" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-amber-600 transition hover:bg-amber-50" title="Edit">
+                                                <span class="material-symbols-outlined text-[20px]">edit</span>
+                                            </a>
+                                        @endcan
+                                        @can('categories.delete')
+                                            <form action="{{ route('categories.destroy', $category) }}" method="POST" class="inline-flex" onsubmit="return confirm('Hapus kategori ini? Produk terkait juga dapat terpengaruh.')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-rose-600 transition hover:bg-rose-50" title="Hapus">
+                                                    <span class="material-symbols-outlined text-[20px]">delete</span>
+                                                </button>
+                                            </form>
+                                        @endcan
                                     </div>
                                 </td>
                             </tr>
@@ -93,10 +99,12 @@
                                     </div>
                                     <p class="mt-4 text-sm font-semibold text-slate-900">Belum ada kategori</p>
                                     <p class="mt-1 text-sm text-slate-500">Buat kategori untuk mulai mengelompokkan produk.</p>
-                                    <a href="{{ route('categories.create') }}" class="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#004592] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2f6fed]">
-                                        <span class="material-symbols-outlined text-[18px]">add</span>
-                                        Tambah Kategori Pertama
-                                    </a>
+                                    @can('categories.create')
+                                        <a href="{{ route('categories.create') }}" class="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#004592] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2f6fed]">
+                                            <span class="material-symbols-outlined text-[18px]">add</span>
+                                            Tambah Kategori Pertama
+                                        </a>
+                                    @endcan
                                 </td>
                             </tr>
                         @endforelse

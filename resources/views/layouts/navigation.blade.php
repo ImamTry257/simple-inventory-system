@@ -55,18 +55,36 @@
 
     <div :class="{'block': open, 'hidden': ! open}" class="hidden md:hidden border-t border-slate-200/70 bg-white">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('products.index')" :active="request()->routeIs('products.*')">
-                {{ __('Products') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.*')">
-                {{ __('Categories') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('stocks.index')" :active="request()->routeIs('stocks.*')">
-                {{ __('Riwayat Stock') }}
-            </x-responsive-nav-link>
+            @can('dashboard.view')
+                <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                    {{ __('Dashboard') }}
+                </x-responsive-nav-link>
+            @endcan
+            @can('products.view')
+                <x-responsive-nav-link :href="route('products.index')" :active="request()->routeIs('products.*')">
+                    {{ __('Produk') }}
+                </x-responsive-nav-link>
+            @endcan
+            @can('categories.view')
+                <x-responsive-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.*')">
+                    {{ __('Kategori') }}
+                </x-responsive-nav-link>
+            @endcan
+            @can('stocks.view')
+                <x-responsive-nav-link :href="route('stocks.index')" :active="request()->routeIs('stocks.*')">
+                    {{ __('Riwayat Stok') }}
+                </x-responsive-nav-link>
+            @endcan
+            @can('users.manage')
+                <x-responsive-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
+                    {{ __('User') }}
+                </x-responsive-nav-link>
+            @endcan
+            @can('roles.manage')
+                <x-responsive-nav-link :href="route('roles.index')" :active="request()->routeIs('roles.*')">
+                    {{ __('Role') }}
+                </x-responsive-nav-link>
+            @endcan
         </div>
 
         <div class="pt-4 pb-1 border-t border-slate-200">

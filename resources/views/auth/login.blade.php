@@ -52,12 +52,5 @@
                 Masuk
             </x-primary-button>
         </div>
-
-        @if (Route::has('register'))
-            <p class="text-center text-sm text-slate-500">
-                Belum punya akun?
-                <a href="{{ route('register') }}" class="font-semibold text-[#004592] hover:text-[#2f6fed]">Daftar</a>
-            </p>
-        @endif
     </form>
 </x-guest-layout>

@@ -70,49 +70,57 @@
                     </div>
                 </div>
                 <div class="p-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <a href="{{ route('products.index') }}" class="group flex items-center gap-4 rounded-xl border border-slate-200 p-4 transition hover:border-[#004592]/30 hover:bg-[#f4f8ff]">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-[#004592]/10 text-[#004592]">
-                            <span class="material-symbols-outlined text-[22px]">inventory_2</span>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="text-sm font-semibold text-slate-900 group-hover:text-[#004592]">Kelola Produk</p>
-                            <p class="text-xs text-slate-500">Tambah, ubah, dan pantau produk</p>
-                        </div>
-                        <span class="material-symbols-outlined ml-auto text-slate-300 group-hover:text-[#004592]">chevron_right</span>
-                    </a>
+                    @can('products.view')
+                        <a href="{{ route('products.index') }}" class="group flex items-center gap-4 rounded-xl border border-slate-200 p-4 transition hover:border-[#004592]/30 hover:bg-[#f4f8ff]">
+                            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-[#004592]/10 text-[#004592]">
+                                <span class="material-symbols-outlined text-[22px]">inventory_2</span>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-slate-900 group-hover:text-[#004592]">Kelola Produk</p>
+                                <p class="text-xs text-slate-500">Tambah, ubah, dan pantau produk</p>
+                            </div>
+                            <span class="material-symbols-outlined ml-auto text-slate-300 group-hover:text-[#004592]">chevron_right</span>
+                        </a>
+                    @endcan
 
-                    <a href="{{ route('categories.index') }}" class="group flex items-center gap-4 rounded-xl border border-slate-200 p-4 transition hover:border-[#004592]/30 hover:bg-[#f4f8ff]">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-[#004592]/10 text-[#004592]">
-                            <span class="material-symbols-outlined text-[22px]">category</span>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="text-sm font-semibold text-slate-900 group-hover:text-[#004592]">Kelola Kategori</p>
-                            <p class="text-xs text-slate-500">Atur pengelompokan produk</p>
-                        </div>
-                        <span class="material-symbols-outlined ml-auto text-slate-300 group-hover:text-[#004592]">chevron_right</span>
-                    </a>
+                    @can('categories.view')
+                        <a href="{{ route('categories.index') }}" class="group flex items-center gap-4 rounded-xl border border-slate-200 p-4 transition hover:border-[#004592]/30 hover:bg-[#f4f8ff]">
+                            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-[#004592]/10 text-[#004592]">
+                                <span class="material-symbols-outlined text-[22px]">category</span>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-slate-900 group-hover:text-[#004592]">Kelola Kategori</p>
+                                <p class="text-xs text-slate-500">Atur pengelompokan produk</p>
+                            </div>
+                            <span class="material-symbols-outlined ml-auto text-slate-300 group-hover:text-[#004592]">chevron_right</span>
+                        </a>
+                    @endcan
 
-                    <a href="{{ route('stocks.index') }}" class="group flex items-center gap-4 rounded-xl border border-slate-200 p-4 transition hover:border-[#004592]/30 hover:bg-[#f4f8ff]">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-[#004592]/10 text-[#004592]">
-                            <span class="material-symbols-outlined text-[22px]">swap_horiz</span>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="text-sm font-semibold text-slate-900 group-hover:text-[#004592]">Riwayat Stok</p>
-                            <p class="text-xs text-slate-500">Lihat catatan masuk dan keluar</p>
-                        </div>
-                        <span class="material-symbols-outlined ml-auto text-slate-300 group-hover:text-[#004592]">chevron_right</span>
-                    </a>
+                    @can('stocks.view')
+                        <a href="{{ route('stocks.index') }}" class="group flex items-center gap-4 rounded-xl border border-slate-200 p-4 transition hover:border-[#004592]/30 hover:bg-[#f4f8ff]">
+                            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-[#004592]/10 text-[#004592]">
+                                <span class="material-symbols-outlined text-[22px]">swap_horiz</span>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-slate-900 group-hover:text-[#004592]">Riwayat Stok</p>
+                                <p class="text-xs text-slate-500">Lihat catatan masuk dan keluar</p>
+                            </div>
+                            <span class="material-symbols-outlined ml-auto text-slate-300 group-hover:text-[#004592]">chevron_right</span>
+                        </a>
+                    @endcan
 
-                    <a href="{{ route('products.create') }}" class="group flex items-center gap-4 rounded-xl border border-slate-200 p-4 transition hover:border-[#004592]/30 hover:bg-[#f4f8ff]">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
-                            <span class="material-symbols-outlined text-[22px]">add_box</span>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="text-sm font-semibold text-slate-900 group-hover:text-[#004592]">Tambah Produk</p>
-                            <p class="text-xs text-slate-500">Daftarkan produk baru</p>
-                        </div>
-                        <span class="material-symbols-outlined ml-auto text-slate-300 group-hover:text-[#004592]">chevron_right</span>
-                    </a>
+                    @can('products.create')
+                        <a href="{{ route('products.create') }}" class="group flex items-center gap-4 rounded-xl border border-slate-200 p-4 transition hover:border-[#004592]/30 hover:bg-[#f4f8ff]">
+                            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                                <span class="material-symbols-outlined text-[22px]">add_box</span>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-slate-900 group-hover:text-[#004592]">Tambah Produk</p>
+                                <p class="text-xs text-slate-500">Daftarkan produk baru</p>
+                            </div>
+                            <span class="material-symbols-outlined ml-auto text-slate-300 group-hover:text-[#004592]">chevron_right</span>
+                        </a>
+                    @endcan
                 </div>
             </div>
 
@@ -129,20 +137,48 @@
                     </div>
                 </div>
                 <div class="p-6">
-                    <p class="text-sm text-slate-600">Unduh laporan data produk inventori dalam format CSV untuk kebutuhan pencatatan dan rekap.</p>
-                    <div class="mt-5 rounded-lg bg-[#f4f8ff] border border-[#004592]/10 p-4">
-                        <div class="flex items-center gap-3">
-                            <span class="material-symbols-outlined text-[#004592]">summarize</span>
-                            <div>
-                                <p class="text-sm font-medium text-slate-900">Laporan Produk (CSV)</p>
-                                <p class="text-xs text-slate-500">Berisi SKU, nama, kategori, harga, stok</p>
+                    <p class="text-sm text-slate-600">Pilih laporan yang ingin diunduh (file CSV, bisa dibuka di Excel).</p>
+                    <div class="mt-5 space-y-3">
+                        @can('products.export')
+                            <div class="rounded-lg bg-[#f4f8ff] border border-[#004592]/10 p-4">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex items-start gap-3">
+                                        <span class="material-symbols-outlined text-[#004592] mt-0.5">inventory_2</span>
+                                        <div>
+                                            <p class="text-sm font-medium text-slate-900">Laporan Data Produk</p>
+                                            <p class="text-xs text-slate-500">Daftar produk, kategori, harga, dan stok saat ini.</p>
+                                        </div>
+                                    </div>
+                                    <a href="{{ route('products.export') }}" class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#004592] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#2f6fed]">
+                                        <span class="material-symbols-outlined text-[16px]">download</span>
+                                        CSV
+                                    </a>
+                                </div>
                             </div>
-                        </div>
+                        @endcan
+                        @can('stocks.export')
+                            <div class="rounded-lg bg-[#f4f8ff] border border-[#004592]/10 p-4">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex items-start gap-3">
+                                        <span class="material-symbols-outlined text-[#004592] mt-0.5">swap_horiz</span>
+                                        <div>
+                                            <p class="text-sm font-medium text-slate-900">Laporan Riwayat Stok</p>
+                                            <p class="text-xs text-slate-500">Catatan barang masuk dan keluar.</p>
+                                        </div>
+                                    </div>
+                                    <a href="{{ route('stocks.export') }}" class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#004592] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#2f6fed]">
+                                        <span class="material-symbols-outlined text-[16px]">download</span>
+                                        CSV
+                                    </a>
+                                </div>
+                            </div>
+                        @endcan
+                        @cannot('products.export')
+                            @cannot('stocks.export')
+                                <p class="text-sm text-slate-500">Tidak ada laporan yang tersedia untuk role Anda.</p>
+                            @endcannot
+                        @endcannot
                     </div>
-                    <a href="{{ route('products.export') }}" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#004592] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2f6fed] focus:outline-none focus:ring-2 focus:ring-[#004592]/40 focus:ring-offset-2">
-                        <span class="material-symbols-outlined text-[18px]">download</span>
-                        Export Laporan CSV
-                    </a>
                 </div>
             </div>
         </div>
