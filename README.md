@@ -1,6 +1,6 @@
 # Simple Inventory System
 
-Aplikasi inventaris sederhana yang dibangun untuk memenuhi kebutuhan tes pemrograman dengan fitur manajemen produk, kategori, dan pelacakan transaksi stok.
+Aplikasi inventaris sederhana yang dibangun untuk memenuhi kebutuhan tes pemrograman dengan fitur manajemen produk, kategori, pelacakan transaksi stok, serta manajemen user, role, dan permission berbasis RBAC.
 
 ## Stack Teknologi
 - **Framework:** Laravel 13
@@ -13,7 +13,6 @@ Untuk penjelasan mendalam mengenai sistem, silakan merujuk pada dokumentasi beri
 - [Detail Menu](docs/detail_menu.md) — Penjelasan teknis dan logika bisnis per menu.
 - [Flow Transaksi](docs/flow_reference.md) — Panduan alur bisnis operasional.
 - [Langkah Kerja](docs/langkah_kerja.md) — Catatan pengerjaan proyek.
-- [Catatan Tes](docs/note.md) — Instruksi awal tugas tes.
 
 ## Langkah-langkah Instalasi
 
